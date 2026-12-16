@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokemon Battle Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top bar shown on every screen once the player is logged in -->
+  <header id="app-header" class="app-header" hidden>
+    <div class="header-main">
+      <span class="app-title">Pokemon Battle Arena</span>
+      <span class="currency-box">₽ <span id="header-currency">0</span></span>
+    </div>
+    <div class="header-buttons">
+      <button id="btn-main-menu" class="btn btn-small">Main Menu</button>
+      <button id="btn-logout" class="btn btn-small btn-danger">Logout</button>
+      <button id="btn-sound" class="btn btn-small" aria-pressed="true">Sound: On</button>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ============================ LOGIN ============================ -->
+    <section id="screen-login" class="screen active">
+      <div class="login-wrap">
+        <h1 class="game-title">Pokemon Battle Arena</h1>
+        <p class="subtitle">Battle the computer or challenge another player online.</p>
+
+        <div class="panel narrow">
+          <h2>Log In</h2>
+
+          <label class="field-label" for="login-username">Username</label>
+          <input id="login-username" type="text" autocomplete="username" maxlength="20">
+
+          <label class="field-label" for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password">
+
+          <label class="checkbox-row">
+            <input id="login-remember" type="checkbox">
+            <span>Remember Username</span>
+          </label>
+
+          <p id="login-error" class="error-text" hidden></p>
+
+          <button id="btn-login" class="btn btn-primary btn-block">Login</button>
+          <button id="btn-go-create" class="btn btn-block">Create Account</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= CREATE ACCOUNT ====================== -->
+    <section id="screen-create" class="screen">
+      <div class="login-wrap">
+        <h1 class="game-title">Create Your Account</h1>
+        <p class="subtitle">Pick a starter Pokemon to begin your journey.</p>
+
+        <div class="panel">
+          <label class="field-label" for="create-username">Username</label>
+          <input id="create-username" type="text" autocomplete="username" maxlength="20">
+
+          <label class="field-label" for="create-password">Password</label>
+          <input id="create-password" type="password" autocomplete="new-password">
+
+          <p class="field-label">Choose your starter Pokemon</p>
+          <div id="starter-choices" class="starter-row"></div>
+
+          <p id="create-error" class="error-text" hidden></p>
+
+          <button id="btn-create" class="btn btn-primary btn-block">Create Account</button>
+          <button id="btn-back-login" class="btn btn-block">Return to Login</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== MAIN MENU ========================= -->
+    <section id="screen-menu" class="screen">
+      <div class="menu-wrap">
+        <div class="panel menu-summary">
+          <img id="menu-starter-sprite" class="summary-sprite" alt="Your starter Pokemon">
+          <div>
+            <h2 id="menu-username">Trainer</h2>
+            <p class="summary-line">Wins: <strong id="menu-wins">0</strong></p>
+            <p class="summary-line">Currency: <strong>₽ <span id="menu-currency">0</span></strong></p>
+          </div>
+        </div>
+
+        <div class="menu-grid">
+          <button id="btn-computer-battle" class="menu-btn">
+            <span class="menu-btn-title">Computer Battle</span>
+            <span class="menu-btn-desc">Fight a random computer team</span>
+          </button>
+          <button id="btn-live-battle" class="menu-btn">
+            <span class="menu-btn-title">Live Battle (PvP)</span>
+            <span class="menu-btn-desc">Battle another player online</span>
+          </button>
+          <button id="btn-leaderboard" class="menu-btn">
+            <span class="menu-btn-title">Leaderboards</span>
+            <span class="menu-btn-desc">See who has the most wins</span>
+          </button>
+          <button id="btn-account" class="menu-btn">
+            <span class="menu-btn-title">Account Details</span>
+            <span class="menu-btn-desc">Your stats and rank</span>
+          </button>
+          <button id="btn-inventory" class="menu-btn">
+            <span class="menu-btn-title">Inventory</span>
+            <span class="menu-btn-desc">Your Pokemon, items and team</span>
+          </button>
+          <button id="btn-store" class="menu-btn">
+            <span class="menu-btn-title">Store</span>
+            <span class="menu-btn-desc">Buy Pokemon and battle items</span>
+          </button>
+        </div>
+
+        <div class="panel how-to-play">
+          <h3>How to Play</h3>
+          <ul>
+            <li>Pick up to three Pokemon for your team in the Inventory screen. Your starter always stays on the team.</li>
+            <li>Fire beats Grass, Grass beats Water and Water beats Fire. Normal moves are neutral.</li>
+            <li>Each turn choose a move, switch Pokemon, or use one item. The faster Pokemon attacks first.</li>
+            <li>Win battles to earn 100 currency, then buy items and new Pokemon in the Store.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= PVP LOBBY =========================== -->
+    <section id="screen-lobby" class="screen">
+      <div class="login-wrap">
+        <h2 class="section-title">Live Battle</h2>
+
+        <div class="panel">
+          <h3>Create a Room</h3>
+          <p class="help-text">Create a room and share the room code with your opponent.</p>
+          <button id="btn-create-room" class="btn btn-primary btn-block">Create Room</button>
+
+          <div id="room-waiting" class="waiting-box" hidden>
+            <p>Your room code is:</p>
+            <p id="room-code-display" class="room-code">------</p>
+            <p class="help-text">Waiting for another player to join...</p>
+            <button id="btn-cancel-room" class="btn btn-danger btn-block">Cancel Room</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Join a Room</h3>
+          <label class="field-label" for="join-code">Room Code</label>
+          <input id="join-code" type="text" maxlength="6" placeholder="ABCDEF" class="code-input">
+          <button id="btn-join-room" class="btn btn-primary btn-block">Join Room</button>
+        </div>
+
+        <p id="lobby-error" class="error-text" hidden></p>
+      </div>
+    </section>
+
+    <!-- =========================== BATTLE ============================ -->
+    <section id="screen-battle" class="screen">
+      <div class="battle">
+
+        <div class="battle-topbar">
+          <span id="battle-mode-label">Battle</span>
+          <span id="battle-turn-label">Turn 1</span>
+        </div>
+
+        <div class="battle-field">
+          <!-- Opponent -->
+          <div class="fighter fighter-opp">
+            <div class="fighter-info">
+              <div class="fighter-name">
+                <span id="opp-name">-</span>
+                <span id="opp-type" class="type-badge">-</span>
+              </div>
+              <div class="hpbar-outer">
+                <div id="opp-hpbar" class="hpbar-fill"></div>
+              </div>
+              <div id="opp-hptext" class="hp-text">0 / 0 HP</div>
+              <div id="opp-trainer" class="trainer-label">-</div>
+            </div>
+            <img id="opp-sprite" class="sprite" alt="Opponent Pokemon">
+          </div>
+
+          <!-- Player -->
+          <div class="fighter fighter-me">
+            <img id="me-sprite" class="sprite" alt="Your Pokemon">
+            <div class="fighter-info">
+              <div class="fighter-name">
+                <span id="me-name">-</span>
+                <span id="me-type" class="type-badge">-</span>
+              </div>
+              <div class="hpbar-outer">
+                <div id="me-hpbar" class="hpbar-fill"></div>
+              </div>
+              <div id="me-hptext" class="hp-text">0 / 0 HP</div>
+              <div id="me-trainer" class="trainer-label">-</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="battle-log" class="battle-log" aria-live="polite"></div>
+
+        <p id="battle-status" class="battle-status">Loading battle...</p>
+
+        <div id="battle-controls" class="battle-controls">
+          <div id="move-buttons" class="move-grid"></div>
+          <div class="battle-action-row">
+            <button id="btn-open-switch" class="btn">Switch Pokemon</button>
+            <button id="btn-open-items" class="btn">Use Item</button>
+            <button id="btn-forfeit" class="btn btn-danger">Forfeit</button>
+          </div>
+          <div id="switch-panel" class="subpanel" hidden></div>
+          <div id="item-panel" class="subpanel" hidden></div>
+        </div>
+
+        <div id="battle-result" class="battle-result" hidden>
+          <h2 id="battle-result-title">Victory!</h2>
+          <p id="battle-result-text"></p>
+          <button id="btn-battle-menu" class="btn btn-primary">Return to Main Menu</button>
+        </div>
+
+        <div id="battle-team" class="battle-team"></div>
+      </div>
+    </section>
+
+    <!-- ============================ STORE ============================ -->
+    <section id="screen-store" class="screen">
+      <div class="page-wrap">
+        <h2 class="section-title">Store</h2>
+        <p class="help-text">You have <strong>₽ <span id="store-currency">0</span></strong> to spend.</p>
+        <p id="store-message" class="message-text" hidden></p>
+
+        <h3>Battle Items</h3>
+        <div id="store-items" class="card-grid"></div>
+
+        <h3>Pokemon</h3>
+        <div id="store-pokemon" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========================== INVENTORY ========================== -->
+    <section id="screen-inventory" class="screen">
+      <div class="page-wrap">
+        <h2 class="section-title">Inventory &amp; Team</h2>
+        <p class="help-text">
+          Choose one to three Pokemon for your team. Your starter Pokemon is always on the team.
+        </p>
+        <p id="team-message" class="message-text" hidden></p>
+
+        <h3>Your Battle Team</h3>
+        <div id="current-team" class="team-strip"></div>
+
+        <h3>Owned Pokemon</h3>
+        <div id="inventory-pokemon" class="card-grid"></div>
+
+        <h3>Battle Items</h3>
+        <div id="inventory-items" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== ACCOUNT DETAILS ====================== -->
+    <section id="screen-account" class="screen">
+      <div class="page-wrap">
+        <h2 class="section-title">Account Details</h2>
+        <div class="panel">
+          <dl class="detail-list">
+            <dt>Username</dt>
+            <dd id="account-username">-</dd>
+            <dt>Starter Pokemon</dt>
+            <dd id="account-starter">-</dd>
+            <dt>Total Wins</dt>
+            <dd id="account-wins">0</dd>
+            <dt>Total Losses</dt>
+            <dd id="account-losses">0</dd>
+            <dt>Win Rate</dt>
+            <dd id="account-winrate">-</dd>
+            <dt>Leaderboard Rank</dt>
+            <dd id="account-rank">-</dd>
+            <dt>Currency</dt>
+            <dd id="account-currency">0</dd>
+            <dt>Owned Pokemon</dt>
+            <dd id="account-owned">0</dd>
+            <dt>Battle Team</dt>
+            <dd id="account-team">-</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= LEADERBOARD ========================= -->
+    <section id="screen-leaderboard" class="screen">
+      <div class="page-wrap">
+        <h2 class="section-title">Leaderboards</h2>
+        <p class="help-text">Total wins, combining Computer Battle and Live Battle victories.</p>
+        <div class="table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Username</th>
+                <th>Wins</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="script.js"></script>
+  <script src="battle.js"></script>
+</body>
+</html>

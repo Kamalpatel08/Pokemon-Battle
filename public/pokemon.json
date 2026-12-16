@@ -1,0 +1,11 @@
+[
+ {"id":4,"name":"Charmander","type":"Fire","hp":100,"speed":65,"price":250,"moves":[["Scratch","Normal",14,20],["Ember","Fire",20,15],["Fire Fang","Fire",28,8],["Flame Burst","Fire",36,5]]},
+ {"id":37,"name":"Vulpix","type":"Fire","hp":95,"speed":75,"price":250,"moves":[["Quick Attack","Normal",16,20],["Ember","Fire",20,15],["Flame Wheel","Fire",28,8],["Flamethrower","Fire",36,5]]},
+ {"id":58,"name":"Growlithe","type":"Fire","hp":110,"speed":60,"price":300,"moves":[["Bite","Normal",16,20],["Ember","Fire",20,15],["Fire Fang","Fire",28,8],["Flame Burst","Fire",36,5]]},
+ {"id":7,"name":"Squirtle","type":"Water","hp":110,"speed":55,"price":250,"moves":[["Tackle","Normal",14,20],["Water Gun","Water",20,15],["Bubble Beam","Water",28,8],["Aqua Tail","Water",36,5]]},
+ {"id":54,"name":"Psyduck","type":"Water","hp":100,"speed":65,"price":250,"moves":[["Scratch","Normal",16,20],["Water Gun","Water",20,15],["Water Pulse","Water",28,8],["Aqua Tail","Water",36,5]]},
+ {"id":60,"name":"Poliwag","type":"Water","hp":95,"speed":80,"price":300,"moves":[["Pound","Normal",16,20],["Bubble","Water",20,15],["Bubble Beam","Water",28,8],["Water Pulse","Water",36,5]]},
+ {"id":1,"name":"Bulbasaur","type":"Grass","hp":105,"speed":60,"price":250,"moves":[["Tackle","Normal",14,20],["Vine Whip","Grass",20,15],["Razor Leaf","Grass",28,8],["Seed Bomb","Grass",36,5]]},
+ {"id":43,"name":"Oddish","type":"Grass","hp":110,"speed":50,"price":250,"moves":[["Pound","Normal",16,20],["Absorb","Grass",20,15],["Razor Leaf","Grass",28,8],["Energy Ball","Grass",36,5]]},
+ {"id":69,"name":"Bellsprout","type":"Grass","hp":95,"speed":75,"price":300,"moves":[["Wrap","Normal",16,20],["Vine Whip","Grass",20,15],["Razor Leaf","Grass",28,8],["Seed Bomb","Grass",36,5]]}
+]
