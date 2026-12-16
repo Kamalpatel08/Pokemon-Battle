@@ -1,0 +1,16 @@
+{
+  "name": "pokemon-battle-arena",
+  "version": "1.0.0",
+  "description": "A Pokemon battle website with computer battles and real online PvP battles, built with Node.js, Express and vanilla JavaScript.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Kamal Patel",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

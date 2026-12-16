@@ -1,0 +1,155 @@
+[
+  {
+    "id": "charmander",
+    "name": "Charmander",
+    "type": "Fire",
+    "maxHp": 100,
+    "speed": 65,
+    "price": 0,
+    "starter": true,
+    "sprite": "images/charmander.png",
+    "spriteBack": "images/charmander-back.png",
+    "moves": [
+      { "name": "Scratch", "type": "Normal", "power": 25, "maxPp": 20 },
+      { "name": "Ember", "type": "Fire", "power": 35, "maxPp": 15 },
+      { "name": "Fire Fang", "type": "Fire", "power": 45, "maxPp": 10 },
+      { "name": "Slash", "type": "Normal", "power": 30, "maxPp": 15 }
+    ]
+  },
+  {
+    "id": "vulpix",
+    "name": "Vulpix",
+    "type": "Fire",
+    "maxHp": 95,
+    "speed": 60,
+    "price": 250,
+    "starter": false,
+    "sprite": "images/vulpix.png",
+    "spriteBack": "images/vulpix-back.png",
+    "moves": [
+      { "name": "Quick Attack", "type": "Normal", "power": 22, "maxPp": 20 },
+      { "name": "Ember", "type": "Fire", "power": 35, "maxPp": 15 },
+      { "name": "Flamethrower", "type": "Fire", "power": 45, "maxPp": 10 },
+      { "name": "Bite", "type": "Normal", "power": 30, "maxPp": 15 }
+    ]
+  },
+  {
+    "id": "growlithe",
+    "name": "Growlithe",
+    "type": "Fire",
+    "maxHp": 105,
+    "speed": 62,
+    "price": 250,
+    "starter": false,
+    "sprite": "images/growlithe.png",
+    "spriteBack": "images/growlithe-back.png",
+    "moves": [
+      { "name": "Bite", "type": "Normal", "power": 28, "maxPp": 20 },
+      { "name": "Ember", "type": "Fire", "power": 35, "maxPp": 15 },
+      { "name": "Flame Wheel", "type": "Fire", "power": 45, "maxPp": 10 },
+      { "name": "Take Down", "type": "Normal", "power": 40, "maxPp": 10 }
+    ]
+  },
+  {
+    "id": "squirtle",
+    "name": "Squirtle",
+    "type": "Water",
+    "maxHp": 105,
+    "speed": 58,
+    "price": 0,
+    "starter": true,
+    "sprite": "images/squirtle.png",
+    "spriteBack": "images/squirtle-back.png",
+    "moves": [
+      { "name": "Tackle", "type": "Normal", "power": 25, "maxPp": 20 },
+      { "name": "Water Gun", "type": "Water", "power": 35, "maxPp": 15 },
+      { "name": "Bubble Beam", "type": "Water", "power": 40, "maxPp": 12 },
+      { "name": "Headbutt", "type": "Normal", "power": 32, "maxPp": 15 }
+    ]
+  },
+  {
+    "id": "psyduck",
+    "name": "Psyduck",
+    "type": "Water",
+    "maxHp": 98,
+    "speed": 55,
+    "price": 250,
+    "starter": false,
+    "sprite": "images/psyduck.png",
+    "spriteBack": "images/psyduck-back.png",
+    "moves": [
+      { "name": "Scratch", "type": "Normal", "power": 25, "maxPp": 20 },
+      { "name": "Water Gun", "type": "Water", "power": 35, "maxPp": 15 },
+      { "name": "Aqua Jet", "type": "Water", "power": 38, "maxPp": 12 },
+      { "name": "Headbutt", "type": "Normal", "power": 32, "maxPp": 15 }
+    ]
+  },
+  {
+    "id": "poliwag",
+    "name": "Poliwag",
+    "type": "Water",
+    "maxHp": 92,
+    "speed": 70,
+    "price": 250,
+    "starter": false,
+    "sprite": "images/poliwag.png",
+    "spriteBack": "images/poliwag-back.png",
+    "moves": [
+      { "name": "Tackle", "type": "Normal", "power": 22, "maxPp": 20 },
+      { "name": "Water Gun", "type": "Water", "power": 35, "maxPp": 15 },
+      { "name": "Bubble Beam", "type": "Water", "power": 40, "maxPp": 12 },
+      { "name": "Body Slam", "type": "Normal", "power": 36, "maxPp": 12 }
+    ]
+  },
+  {
+    "id": "bulbasaur",
+    "name": "Bulbasaur",
+    "type": "Grass",
+    "maxHp": 102,
+    "speed": 55,
+    "price": 0,
+    "starter": true,
+    "sprite": "images/bulbasaur.png",
+    "spriteBack": "images/bulbasaur-back.png",
+    "moves": [
+      { "name": "Tackle", "type": "Normal", "power": 25, "maxPp": 20 },
+      { "name": "Vine Whip", "type": "Grass", "power": 35, "maxPp": 15 },
+      { "name": "Razor Leaf", "type": "Grass", "power": 42, "maxPp": 12 },
+      { "name": "Headbutt", "type": "Normal", "power": 32, "maxPp": 15 }
+    ]
+  },
+  {
+    "id": "oddish",
+    "name": "Oddish",
+    "type": "Grass",
+    "maxHp": 95,
+    "speed": 48,
+    "price": 250,
+    "starter": false,
+    "sprite": "images/oddish.png",
+    "spriteBack": "images/oddish-back.png",
+    "moves": [
+      { "name": "Absorb", "type": "Grass", "power": 22, "maxPp": 20 },
+      { "name": "Vine Whip", "type": "Grass", "power": 35, "maxPp": 15 },
+      { "name": "Petal Dance", "type": "Grass", "power": 44, "maxPp": 10 },
+      { "name": "Tackle", "type": "Normal", "power": 25, "maxPp": 20 }
+    ]
+  },
+  {
+    "id": "bellsprout",
+    "name": "Bellsprout",
+    "type": "Grass",
+    "maxHp": 96,
+    "speed": 52,
+    "price": 250,
+    "starter": false,
+    "sprite": "images/bellsprout.png",
+    "spriteBack": "images/bellsprout-back.png",
+    "moves": [
+      { "name": "Vine Whip", "type": "Grass", "power": 35, "maxPp": 15 },
+      { "name": "Wrap", "type": "Normal", "power": 22, "maxPp": 20 },
+      { "name": "Razor Leaf", "type": "Grass", "power": 42, "maxPp": 12 },
+      { "name": "Slam", "type": "Normal", "power": 35, "maxPp": 15 }
+    ]
+  }
+]
